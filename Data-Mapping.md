@@ -77,9 +77,141 @@ Then, "scouter_name_key" is the name for whoever has scouted that match. If incl
 ## 4. Mapping Version
 Set key `mapping_version` to 1.
 
+## Orpheus Math
+Orpheus has a math evaluator for data and constants. 
+This can be used to derive more helpful information from your team's scouting data, like maybe `Notes scored` which adds together Amp notes and Speaker notes scored.
+
+The math evaluator can be simple or complicated, depending on your needs.
+
+### Math Operations
+
+Orpheus supports the following operations:
+| Symbol | Operation | Example |
+| ---- | ---- | ---- |
+| + | Addition | 1+1 = 2 |
+| - | Subtraction | 7-2 = 5 |
+| * | Multiplication | 7*2 = 14 |
+| / | Division | 12/2 = 6 |
+| % | Modulo | 13 % 6 = 7 |
+| ^ | Power | 3^3 = 27 |
+
+### Functions
+Orpheus includes all the "Static methods" included in Javascript's Math object found [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math#static_methods).
+Examples of how to use these in Orpheus:
+`cos(2) = -0.4161468365471424`
+`abs(-17) = 17`
+`sin(6)+cos(7) = 0.47448675614437874`
+
+Other generic math functions included in Orpheus are:
+`logbase` - Takes two parameters, base, then number.
+`factorial` - Takes one parameter, a number.
+
+Orpheus also includes logic functions
+| Function | Parameters | What does it do? |
+| --- | --- | --- |
+| equal | a, b | Checks if a=b. Returns true or false |
+| equals | a, b | Same as `equal` Checks if a=b. Returns true or false |
+| greater | a, b | Returns if a is greater than b |
+| greater= | a, b | Returns if a is greater than or equal to b |
+| less | a, b | Returns if a is less than b |
+| less= | a, b | Returns if a is less than or equal to b |
+| or | a, b | Returns true if a and/or b is true |
+| xor | a, b | Returns true if a is true or b is true, but false if both are true. |
+| and | a, b | Returns true if a and b are both true |
+| not | a | Returns true if a is false, and vice-versa |
+| if | condition, trueValue, optional falseValue | If the condition is true, then it will return the trueValue. If false, it will return the falseValue, which is 0 if left blank. |
+You might use these in a few cases. For example, checking if a Drivetrain is a Swerve drive, or seeing if a robot climbed or not.
+
+### Strings
+Orpheus also supports strings as parameters in math functions.
+You could do something like:
+`equal([Drivetrain], 'Swerve')`
+
+Wrap strings in 'single quotes' or "double quotes". Please note that, because of the JSON format, if you use double quotes, you need to put a \ beforehand, like \\"this\\". If your string includes a quote, put \\\\ beforehand so that Orpheus knows to include that in your string.
+
 ## 5. Constants
+For later math calculations, you can set custom constants in your mapping. These can be referenced to later on with their name. 
+For example, you could be doing math to calculate how many points a robot scored in a match, like this: `... previous point calculations ... + if([Robot Left], leave, 0)`
+Orpheus has point values saved for the 2024 and 2025 games and will be updated in the future for future games.
+
+### 5.1 Default Constants
+```json
+{
+    "2024": {
+        "leave": 2,
+        "autoamp": 2,
+        "autospeaker": 5,
+        "amp": 1,
+        "speaker": 2,
+        "ampspeaker": 5,
+        "park": 1,
+        "onstage": 3,
+        "spotlit": 4,
+        "harmony": 2,
+        "trap": 5,
+        "foul": 2,
+        "tech": 5
+    },
+    "2025": {
+        "leave": 3,
+        "autol1": 3,
+        "autol2": 4,
+        "autol3": 6,
+        "autol4": 7,
+        "autoprocessor": 6,
+        "autonet": 4,
+        "l1": 2,
+        "l2": 3,
+        "l3": 4,
+        "l4": 5,
+        "processor": 6,
+        "net": 4,
+        "park": 2,
+        "shallow": 6,
+        "deep": 12,
+        "foul": 2,
+        "tech": 6
+    },
+    "any year": {
+        "pi": "Approximately 3.14159",
+        "e": "Approximately 2.718",
+        "true": 1,
+        "false": 0,
+    }
+}
+```
+
+### 5.2 Custom constants
+In your mapping, create a "constants" field, as shown below.
+```json
+  "constants": {
+    "constant": "calculations"
+  },
+```
+Constant names cannot have spaces in them, but you may use underscores for the same effect. If you name your constant the same thing as one of the default constants, the default constant will be overridden. 
 
 ## 6. Data
+This is where Orpheus starts to get interesting! In the data field, you can put your column information. There is a lot of options here.
+First, create your data field. This will be similar to the constants field, where the name is the key, but the value will be another JSON.
+
+Here is an example of a column with all options shown:
+```json
+    "Example Name": {
+      "value": "",
+      "variable": false,
+      "graph": false,
+      "hidden": false,
+      "format": "",
+      "display": "",
+      "size": 0,
+      "skip": []
+    },
+```
+
+There's a lot of options, so I'll now go over each of them.
+
+### 6.1 Value
+
 
 ## 7. Pit scouting
 ### 7.1 Team

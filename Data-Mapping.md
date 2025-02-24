@@ -210,8 +210,27 @@ Here is an example of a column with all options shown:
 
 There's a lot of options, so I'll now go over each of them.
 
-### 6.1 Value
+### 6.1 Value (Required)
+# do this one later its only half complete
 
+You can also get the match number with [match]
+
+### 6.2 Variable
+Variables will be calculated first so that their output values can be used in other equations. You refer to them in [brackets] like match fields.
+### 6.3 Graph
+If true, this will tell Orpheus to make this column also a graph.
+### 6.4 Hidden
+If true, this will hide the column from view in the tables. It cannot be re-enabled. This is useful for data that you want graphed but not shown in the table or for variables that are helpful for calculations later but that you do not want shown.
+### 6.5 Format
+### 6.6 Display
+# finish this one too
+
+You can also use [value] to get the final output value for that column
+
+### 6.7 Size
+This is the default size of the column. 0 is the smallest while 3 is the largest. 1 is the default if this is left blank.
+### 6.8 Skip
+This is an array of conditions that, if any of them return true, that match would be skipped. You might use this if you have two separate fields, maybe "Did this robot climb?" and "Was the climb deep or shallow?" to see (given that the robot climbed) how often it was deep and how often it was shallow.
 
 ## 7. Pit scouting
 ### 7.1 Team

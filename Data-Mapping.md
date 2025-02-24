@@ -220,8 +220,20 @@ Variables will be calculated first so that their output values can be used in ot
 ### 6.3 Graph
 If true, this will tell Orpheus to make this column also a graph.
 ### 6.4 Hidden
-If true, this will hide the column from view in the tables. It cannot be re-enabled. This is useful for data that you want graphed but not shown in the table or for variables that are helpful for calculations later but that you do not want shown.
+If true, this will hide the column from view in the tables. It cannot be re-enabled inside Orpheus without changing the mapping. To the user, it will seem like this column doesn't exist. This is useful for data that you want graphed but not shown in the table or for variables that are helpful for calculations later but that you do not want shown.
 ### 6.5 Format
+There are a few options for what format to use for your data.
+| Format | Explanation |
+| --- | --- |
+| mean | Mean |
+| geomean | Geometric mean |
+| median | Median |
+| sum | Adds all the data together, returning the sum. Note that you may have more data for different teams so this probably isn't a good idea. |
+| ratio | See below |
+
+### 6.5.1 Ratio Format
+The ratio format is used to show the ratio between data. It adds another required field to your column, "denominator". This will add up all the values as a sum and all the values in "denominator" and then do (sum of values/sum of denominator). Denominator is a calculated field just like "value", which is the numerator in this case.
+
 ### 6.6 Display
 # finish this one too
 
@@ -239,3 +251,4 @@ This is an array of conditions that, if any of them return true, that match woul
 ### 7.4 Data
 
 ## 8. Ignore
+This is an array where if any of the conditions are true, a team will be automatically ignored when the mapping is added to Orpheus. All columns, including pit scouting columns, regardless of if they are a variable or not, are accessible via the [bracket] syntax.
